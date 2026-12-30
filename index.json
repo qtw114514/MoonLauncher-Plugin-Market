@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-30",
+  "resources": [
+    {
+      "id": "ml-official-mc-wiki-quickref",
+      "name": "Minecraft Wiki 速查卡",
+      "category": "L0",
+      "kind": "l0",
+      "version": "1.0.0",
+      "author": "MoonLauncher",
+      "description": "在首页放一张中文 Wiki 速查卡，一键打开中文 Minecraft Wiki 首页、方块列表与指令列表，查资料不用手敲网址。",
+      "purpose": "在首页放一张中文 Wiki 速查卡，一键打开中文 Minecraft Wiki 首页、方块列表与指令列表，查资料不用手敲网址。",
+      "fileName": "mc-wiki-quickref.mlp",
+      "url": "https://raw.githubusercontent.com/qtw114514/MoonLauncher-Plugin-Market/main/packages/l0/mc-wiki-quickref.mlp",
+      "sha256": "37a9ce649564abf19c2f049c73b0104f044324d71d3b7098827a689bb0b09056",
+      "size": 2644,
+      "slots": [
+        "home.right"
+      ],
+      "permissions": [],
+      "networkDomains": []
+    },
+    {
+      "id": "ml-official-bedrock",
+      "name": "基岩版完整扩展包",
+      "category": "L1",
+      "kind": "l1",
+      "version": "1.0.6",
+      "author": "MoonLauncher",
+      "description": "打包全部基岩版能力与依赖：版本目录、GDK 与远古 UWP 下载解包、BLoader / LeviLamina 加载器、跟随 Java 微软账号免登启动、首页 Java / 基岩切换、基岩社区附加包与材质资源。安装并启用后自动解锁原生界面；停用或卸载立即隐藏全部基岩入口。官方签名宿主内扩展。",
+      "purpose": "打包全部基岩版能力与依赖：版本目录、GDK 与远古 UWP 下载解包、BLoader / LeviLamina 加载器、跟随 Java 微软账号免登启动、首页 Java / 基岩切换、基岩社区附加包与材质资源。安装并启用后自动解锁原生界面；停用或卸载立即隐藏全部基岩入口。官方签名宿主内扩展。",
+      "fileName": "bedrock-edition.mlp",
+      "url": "https://raw.githubusercontent.com/qtw114514/MoonLauncher-Plugin-Market/main/packages/l1/bedrock-edition.mlp",
+      "sha256": "774e0ee02560b792972f83bad7cf13f218591da86413a6e661f10bd90c9a72db",
+      "size": 155774,
+      "slots": [],
+      "permissions": [],
+      "networkDomains": []
+    },
+    {
+      "id": "ml-official-emerald-accent-card",
+      "name": "翡翠强调色与官网直达卡",
+      "category": "L1",
+      "kind": "l1",
+      "version": "1.0.0",
+      "author": "MoonLauncher",
+      "description": "L1 全局主题示例：把强调色换成翡翠绿，并在首页放一张带 MoonLauncher GitHub 直达按钮的卡片；停用后主题自动还原。",
+      "purpose": "L1 全局主题示例：把强调色换成翡翠绿，并在首页放一张带 MoonLauncher GitHub 直达按钮的卡片；停用后主题自动还原。",
+      "fileName": "emerald-accent-card.mlp",
+      "url": "https://raw.githubusercontent.com/qtw114514/MoonLauncher-Plugin-Market/main/packages/l1/emerald-accent-card.mlp",
+      "sha256": "6975ca9365fef56e3d043ad34912a11b7e1c3314aa300c32ae84b75b1faef0af",
+      "size": 2352,
+      "slots": [
+        "theme.tokens"
+      ],
+      "permissions": [],
+      "networkDomains": []
+    },
+    {
+      "id": "ml-official-rustmc",
+      "name": "Rust MC 客户端扩展",
+      "category": "L1",
+      "kind": "l1",
+      "version": "1.2.2",
+      "author": "MoonLauncher",
+      "description": "基于 Horizon（Rust 实现的 Minecraft 26.4.1 客户端）官方便携启动器的扩展：多版本目录下载与本地合并、点击启动自动准备引擎与资源，复用主程序已登录的 Java 微软账号静默免登并以独立模式直接拉起 Horizon 客户端进游戏，无需在启动器内手动登录；内置 Horizon 官方 Mod 注册表模组目录。官方签名宿主内扩展。",
+      "purpose": "基于 Horizon（Rust 实现的 Minecraft 26.4.1 客户端）官方便携启动器的扩展：多版本目录下载与本地合并、点击启动自动准备引擎与资源，复用主程序已登录的 Java 微软账号静默免登并以独立模式直接拉起 Horizon 客户端进游戏，无需在启动器内手动登录；内置 Horizon 官方 Mod 注册表模组目录。官方签名宿主内扩展。",
+      "fileName": "rustmc.mlp",
+      "url": "https://raw.githubusercontent.com/qtw114514/MoonLauncher-Plugin-Market/main/packages/l1/rustmc.mlp",
+      "sha256": "35536099681365d16c624ef89327716ec2219aa00f856eaa2f3168d55aba1614",
+      "size": 71316,
+      "slots": [],
+      "permissions": [],
+      "networkDomains": []
+    }
+  ]
+}
