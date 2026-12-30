@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "ml-official-mc-wiki-quickref",
+  "version": "1.0.0",
+  "minHostVersion": "0.1.0",
+  "kind": "l0",
+  "name": "Minecraft Wiki 速查卡",
+  "author": "MoonLauncher",
+  "description": "在首页放一张中文 Wiki 速查卡，一键打开中文 Minecraft Wiki 首页、方块列表与指令列表，查资料不用手敲网址。",
+  "primitives": [
+    {
+      "type": "locale",
+      "culture": "zh-CN",
+      "entries": {
+        "meta.name": "Minecraft Wiki 速查",
+        "meta.description": "常用中文 Wiki 页面一键直达",
+        "card.title": "查方块、查指令、查合成",
+        "card.summary": "常用中文 Minecraft Wiki 入口放在首页，点击直接在浏览器打开。",
+        "card.wiki": "中文 Wiki 首页",
+        "card.blocks": "方块列表",
+        "card.commands": "命令列表"
+      }
+    },
+    {
+      "type": "locale",
+      "culture": "en-US",
+      "entries": {
+        "meta.name": "Minecraft Wiki Quickref",
+        "meta.description": "One-click links to common Minecraft Wiki pages",
+        "card.title": "Blocks, commands and crafting",
+        "card.summary": "Quick links to the Chinese Minecraft Wiki. Open in your browser.",
+        "card.wiki": "Wiki Home",
+        "card.blocks": "Blocks",
+        "card.commands": "Commands"
+      }
+    },
+    {
+      "type": "widget",
+      "id": "wiki-card",
+      "title": "@meta.name",
+      "description": "@meta.description",
+      "slot": "home.right",
+      "position": "top-left",
+      "width": 0,
+      "height": 240,
+      "layout": {
+        "type": "box",
+        "padding": "md",
+        "child": {
+          "type": "stack",
+          "direction": "vertical",
+          "spacing": "sm",
+          "children": [
+            { "type": "text", "content": "@card.title", "role": "title", "maxLines": 1 },
+            { "type": "text", "content": "@card.summary", "role": "body", "maxLines": 2 },
+            { "type": "button", "label": "@card.wiki", "style": "primary", "action": { "type": "openUrl", "url": "https://zh.minecraft.wiki/" } },
+            {
+              "type": "stack",
+              "direction": "horizontal",
+              "spacing": "sm",
+              "children": [
+                { "type": "button", "label": "@card.blocks", "style": "ghost", "action": { "type": "openUrl", "url": "https://zh.minecraft.wiki/w/%E6%96%B9%E5%9D%97" } },
+                { "type": "button", "label": "@card.commands", "style": "ghost", "action": { "type": "openUrl", "url": "https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4" } }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

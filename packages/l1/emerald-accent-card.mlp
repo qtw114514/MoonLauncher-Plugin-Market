@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id": "ml-official-emerald-accent-card",
+  "version": "1.0.0",
+  "minHostVersion": "0.1.0",
+  "kind": "l1",
+  "name": "翡翠强调色与官网直达卡",
+  "author": "MoonLauncher",
+  "description": "L1 全局主题示例：把强调色换成翡翠绿，并在首页放一张带 MoonLauncher GitHub 直达按钮的卡片；停用后主题自动还原。",
+  "primitives": [
+    {
+      "type": "locale",
+      "culture": "zh-CN",
+      "entries": {
+        "meta.name": "翡翠主题卡片",
+        "meta.description": "L1 全局强调色与首页卡片组合",
+        "meta.accentDescription": "翡翠绿主题配色令牌",
+        "card.title": "翡翠主题已启用",
+        "card.summary": "强调色已切换为翡翠绿。去 GitHub 查看更新与发布说明。",
+        "card.action": "打开 GitHub 仓库"
+      }
+    },
+    {
+      "type": "locale",
+      "culture": "en-US",
+      "entries": {
+        "meta.name": "Emerald Theme Card",
+        "meta.description": "L1 global accent with a home card",
+        "meta.accentDescription": "Emerald accent color tokens",
+        "card.title": "Emerald accent is active",
+        "card.summary": "Accent color switched to emerald. Visit GitHub for releases.",
+        "card.action": "Open GitHub Repository"
+      }
+    },
+    {
+      "type": "widget",
+      "id": "accent-tokens",
+      "title": "Emerald Accent",
+      "description": "@meta.accentDescription",
+      "slot": "theme.tokens",
+      "tokens": {
+        "Brush.Accent": "#2FA37A"
+      }
+    },
+    {
+      "type": "widget",
+      "id": "github-card",
+      "title": "@meta.name",
+      "description": "@meta.description",
+      "slot": "home.right",
+      "position": "top-right",
+      "width": 0,
+      "height": 210,
+      "layout": {
+        "type": "box",
+        "padding": "md",
+        "child": {
+          "type": "stack",
+          "direction": "vertical",
+          "spacing": "sm",
+          "children": [
+            { "type": "text", "content": "@card.title", "role": "title", "maxLines": 2 },
+            { "type": "text", "content": "@card.summary", "role": "body", "maxLines": 3 },
+            { "type": "button", "label": "@card.action", "style": "ghost", "action": { "type": "openUrl", "url": "https://github.com/qtw114514/MoonLauncher" } }
+          ]
+        }
+      }
+    }
+  ]
+}

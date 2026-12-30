@@ -1,0 +1,11 @@
+{
+  "name": "基岩版完整扩展包",
+  "author": "MoonLauncher",
+  "version": "1.0.6",
+  "kind": "l1",
+  "category": "L1",
+  "description": "打包全部基岩版能力与依赖：版本目录、GDK 与远古 UWP 下载解包、BLoader / LeviLamina 加载器、跟随 Java 微软账号免登启动、首页 Java / 基岩切换、基岩社区附加包与材质资源。安装并启用后自动解锁原生界面；停用或卸载立即隐藏全部基岩入口。官方签名宿主内扩展。",
+  "networkDomains": [],
+  "permissions": [],
+  "id": "ml-official-bedrock"
+}
