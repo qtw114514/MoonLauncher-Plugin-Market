@@ -51,16 +51,50 @@
           "direction": "vertical",
           "spacing": "sm",
           "children": [
-            { "type": "text", "content": "@card.title", "role": "title", "maxLines": 1 },
-            { "type": "text", "content": "@card.summary", "role": "body", "maxLines": 2 },
-            { "type": "button", "label": "@card.wiki", "style": "primary", "action": { "type": "openUrl", "url": "https://zh.minecraft.wiki/" } },
+            {
+              "type": "text",
+              "content": "@card.title",
+              "role": "title",
+              "maxLines": 1
+            },
+            {
+              "type": "text",
+              "content": "@card.summary",
+              "role": "body",
+              "maxLines": 2
+            },
+            {
+              "type": "button",
+              "label": "@card.wiki",
+              "style": "primary",
+              "action": {
+                "type": "openUrl",
+                "url": "https://zh.minecraft.wiki/"
+              }
+            },
             {
               "type": "stack",
               "direction": "horizontal",
               "spacing": "sm",
               "children": [
-                { "type": "button", "label": "@card.blocks", "style": "ghost", "action": { "type": "openUrl", "url": "https://zh.minecraft.wiki/w/%E6%96%B9%E5%9D%97" } },
-                { "type": "button", "label": "@card.commands", "style": "ghost", "action": { "type": "openUrl", "url": "https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4" } }
+                {
+                  "type": "button",
+                  "label": "@card.blocks",
+                  "style": "ghost",
+                  "action": {
+                    "type": "openUrl",
+                    "url": "https://zh.minecraft.wiki/w/%E6%96%B9%E5%9D%97"
+                  }
+                },
+                {
+                  "type": "button",
+                  "label": "@card.commands",
+                  "style": "ghost",
+                  "action": {
+                    "type": "openUrl",
+                    "url": "https://zh.minecraft.wiki/w/%E5%91%BD%E4%BB%A4"
+                  }
+                }
               ]
             }
           ]

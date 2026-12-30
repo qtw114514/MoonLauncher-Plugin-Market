@@ -1,10 +1,10 @@
 {
   "name": "Rust MC 客户端扩展",
   "author": "MoonLauncher",
-  "version": "1.2.2",
+  "version": "1.0.0",
   "kind": "l1",
   "category": "L1",
-  "description": "基于 Horizon（Rust 实现的 Minecraft 26.4.1 客户端）官方便携启动器的扩展：多版本目录下载与本地合并、点击启动自动准备引擎与资源，复用主程序已登录的 Java 微软账号静默免登并以独立模式直接拉起 Horizon 客户端进游戏，无需在启动器内手动登录；内置 Horizon 官方 Mod 注册表模组目录。官方签名宿主内扩展。",
+  "description": "按 Rust MC 客户端构建版本（Minecraft 版本号与构建日期）浏览与下载官方客户端构建（SHA256 与大小双校验、CDN 直链下载），点击启动自动准备对应构建资源并复用主程序已登录的 Java 微软账号一键免登直接进游戏；内置 Horizon 官方社区模组、光影与资源包下载（自动落到客户端读取的目录并按官方格式启用模组）。官方签名宿主内扩展。",
   "networkDomains": [],
   "permissions": [],
   "id": "ml-official-rustmc"

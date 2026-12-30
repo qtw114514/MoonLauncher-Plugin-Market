@@ -59,9 +59,27 @@
           "direction": "vertical",
           "spacing": "sm",
           "children": [
-            { "type": "text", "content": "@card.title", "role": "title", "maxLines": 2 },
-            { "type": "text", "content": "@card.summary", "role": "body", "maxLines": 3 },
-            { "type": "button", "label": "@card.action", "style": "ghost", "action": { "type": "openUrl", "url": "https://github.com/qtw114514/MoonLauncher" } }
+            {
+              "type": "text",
+              "content": "@card.title",
+              "role": "title",
+              "maxLines": 2
+            },
+            {
+              "type": "text",
+              "content": "@card.summary",
+              "role": "body",
+              "maxLines": 3
+            },
+            {
+              "type": "button",
+              "label": "@card.action",
+              "style": "ghost",
+              "action": {
+                "type": "openUrl",
+                "url": "https://github.com/qtw114514/MoonLauncher"
+              }
+            }
           ]
         }
       }
