@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MoonLauncher.BedrockExtension.Views.BedrockDownloadView">
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Grid.Row="0" Classes="st-card" Padding="10,8" Margin="0,0,0,8" IsVisible="{Binding IsBedrockWindowsPanel}">
+      <WrapPanel>
+        <Button Classes="dl-get" Margin="0,0,8,4" Content="{Binding BedrockLoginButtonText}" Command="{Binding BedrockLoginCommand}" />
+        <TextBlock Text="{Binding BedrockAccountStatusText}" VerticalAlignment="Center" Margin="0,0,10,4" FontSize="12" TextWrapping="Wrap" MaxWidth="420" />
+        <TextBox Classes="dl-input" Width="150" Margin="0,0,10,4" IsReadOnly="True"
+                 Text="{Binding BedrockDeviceCodeText, Mode=OneWay}" IsVisible="{Binding IsBedrockDeviceCodeVisible}" />
+        <Button Classes="dl-get" Margin="0,0,8,4" Content="{Binding CancelBedrockText}" Command="{Binding CancelBedrockOperationCommand}" IsVisible="{Binding IsBedrockLoginBusy}" />
+        <Button Classes="dl-get" Margin="0,0,6,4" Content="{Binding InstallLatestOfficialText}" Command="{Binding OpenNativeOfficialStoreCommand}" />
+        <Button Classes="dl-get" Margin="0,0,6,4" Content="{Binding InstallGamingServicesText}" Command="{Binding OpenGamingServicesStoreCommand}" IsVisible="{Binding IsGamingServicesMissing}" />
+        <Button Classes="dl-get" Margin="0,0,0,4" Content="{Binding DetectOfficialShortText}" Command="{Binding RefreshOfficialStoreCommand}" />
+      </WrapPanel>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="18" VerticalAlignment="Center" IsVisible="{Binding IsBedrockWindowsPanel}">
+        <ListBox Classes="dl-pills" ItemsSource="{Binding BedrockTypeFilters}"
+                 SelectedItem="{Binding SelectedBedrockTypeFilter, Mode=TwoWay}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate><TextBlock Text="{Binding Label}" VerticalAlignment="Center" /></DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <ListBox Classes="dl-pills" ItemsSource="{Binding BedrockLoaderFilters}"
+                 SelectedItem="{Binding SelectedBedrockLoaderFilter, Mode=TwoWay}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate><TextBlock Text="{Binding Label}" VerticalAlignment="Center" /></DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
+      <TextBlock Text="{Binding McpLauncherStatusText}" IsVisible="{Binding IsBedrockMcpPanel}" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button Classes="dl-get" Content="{Binding QuickLaunchBedrockText}" Command="{Binding QuickLaunchBedrockCommand}" IsVisible="{Binding IsBedrockWindowsPanel}" />
+        <Button Classes="dl-get" Content="{Binding BedrockImportShortText}" Command="{Binding ImportBedrockPackageCommand}" IsVisible="{Binding IsBedrockWindowsPanel}" />
+        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsBedrockMcpPanel}">
+          <Button Classes="dl-get" Content="{Binding OpenMcpInstallGuideText}" Command="{Binding OpenMcpInstallGuideCommand}" />
+          <Button Classes="dl-get" Content="{Binding OpenMcpLauncherText}" Command="{Binding OpenMcpLauncherCommand}" />
+          <Button Classes="dl-get" Content="{Binding RefreshMcpProfilesText}" Command="{Binding RefreshMcpProfilesCommand}" />
+        </StackPanel>
+        <TextBlock Classes="dl-count" VerticalAlignment="Center" Text="{Binding BedrockCountText}" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="dl-listbox">
+      <Grid>
+        <ListBox Classes="dl-list" ItemsSource="{Binding BedrockRows}" SelectedItem="{Binding SelectedBedrockRow, Mode=TwoWay}" IsVisible="{Binding IsBedrockWindowsPanel}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="dl-game">
+                <Grid ColumnDefinitions="36,*,Auto">
+                  <Border Classes="dl-game-badge"><Path Data="{DynamicResource Icon.Cube}" /></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Margin="12,0,0,0">
+                    <TextBlock Classes="dl-game-name" Text="{Binding Version}" />
+                    <TextBlock Classes="dl-game-sub" Text="{Binding SubtitleText}" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Classes="dl-get" Margin="12,0,0,0" IsEnabled="{Binding ActionEnabled}"
+                          Command="{Binding $parent[UserControl].DataContext.DownloadBedrockRowCommand}" CommandParameter="{Binding}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Path Classes="dl-get-icon" Data="{DynamicResource Icon.Download}" />
+                      <TextBlock Text="{Binding ActionText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Classes="dl-empty" IsVisible="{Binding IsBedrockEmpty}">
+          <Border Classes="dl-empty-icon"><Path Data="{DynamicResource Icon.Search}" /></Border>
+          <TextBlock Classes="dl-empty-title" Text="{Binding NoSearchResultsText}" />
+          <TextBlock Classes="dl-empty-desc" Text="{Binding NoSearchResultsHint}" />
+        </StackPanel>
+
+        <ListBox Classes="dl-list" ItemsSource="{Binding McpLauncherProfiles}" SelectedItem="{Binding SelectedMcpProfile, Mode=TwoWay}" IsVisible="{Binding IsBedrockMcpPanel}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="dl-game">
+                <Grid ColumnDefinitions="36,*,Auto">
+                  <Border Classes="dl-game-badge"><Path Data="{DynamicResource Icon.Cube}" /></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Margin="12,0,0,0">
+                    <TextBlock Classes="dl-game-name" Text="{Binding Name}" />
+                    <TextBlock Classes="dl-game-sub" Text="{Binding VersionDirectory}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Classes="dl-get" Margin="12,0,0,0"
+                          Command="{Binding $parent[UserControl].DataContext.LaunchMcpProfileItemCommand}" CommandParameter="{Binding}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Path Classes="dl-get-icon" Data="{DynamicResource Icon.Play}" />
+                      <TextBlock Text="{Binding $parent[UserControl].DataContext.LaunchMcpProfileText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap"
+                   IsVisible="{Binding IsBedrockUnsupportedPanel}" Text="{Binding BedrockPlatformHint}" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

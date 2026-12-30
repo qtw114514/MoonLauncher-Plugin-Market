@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "ml-official-rustmc",
+  "author": "MoonLauncher",
+  "version": "1.0.0",
+  "kind": "l1",
+  "entry": "MoonLauncher.RustMcExtension.dll",
+  "sha256": "1f2c1e845d7926ba018dc6370aed417d4c0b4deea3bd53ee5c5c6617883c3a58",
+  "protocol": 1,
+  "permissions": [],
+  "widgets": [
+    {
+      "id": "rustmc-unlock-state",
+      "slot": "home.right",
+      "title": "Rust MC 客户端扩展",
+      "description": "Rust MC (Horizon) 客户端功能扩展",
+      "type": "widget",
+      "author": "MoonLauncher"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MoonLauncher.RustMcExtension.Views.RustMcSettingsWindow"
+        Width="600" Height="320" Title="{Binding Title}">
+  <StackPanel Margin="24,18,24,24" Spacing="12">
+    <Border Classes="st-card" Padding="18,14">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{Binding DirectoryTitle}" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+        <TextBlock Text="{Binding DirectoryPath}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" />
+        <Button Classes="dl-get" HorizontalAlignment="Left" Content="{Binding OpenFolderLabel}" Command="{Binding OpenFolderCommand}" />
+      </StackPanel>
+    </Border>
+    <Border Classes="st-card" Padding="16,12">
+      <TextBlock Text="{Binding HintText}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}" />
+    </Border>
+  </StackPanel>
+</Window>

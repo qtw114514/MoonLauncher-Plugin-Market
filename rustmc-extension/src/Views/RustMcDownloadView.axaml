@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MoonLauncher.RustMcExtension.Views.RustMcDownloadView">
+  <Grid RowDefinitions="Auto,Auto,Auto,*">
+    <Border Grid.Row="0" Classes="st-card" Padding="12,10" Margin="0,0,0,8">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{Binding AccountHintText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}" />
+        <WrapPanel>
+          <Button Classes="dl-get" Margin="0,0,8,4" Content="{Binding OfficialSiteLabel}" Command="{Binding OpenOfficialSiteCommand}" />
+          <Button Classes="dl-get" Margin="0,0,8,4" Content="{Binding ModsCatalogLabel}" Command="{Binding OpenModsCatalogCommand}" />
+          <Button Classes="dl-get" Margin="0,0,8,4" Content="{Binding RepoLabel}" Command="{Binding OpenRepoCommand}" />
+          <Button Classes="dl-get" Margin="0,0,8,4" Content="{Binding OpenFolderLabel}" Command="{Binding OpenFolderCommand}" />
+          <Button Classes="dl-get" Margin="0,0,0,4" Content="{Binding RefreshLabel}" Command="{Binding RefreshCommand}" />
+        </WrapPanel>
+        <TextBlock Text="{Binding StatusText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}" />
+      </StackPanel>
+    </Border>
+
+    <ProgressBar Grid.Row="1" Minimum="0" Maximum="100" IsIndeterminate="True" Height="2" Margin="0,0,0,6"
+                 IsVisible="{Binding IsRefreshingOnline}" />
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <ListBox Grid.Column="0" Classes="dl-pills" ItemsSource="{Binding RustMcTypeFilters}"
+               SelectedItem="{Binding SelectedRustMcTypeFilter, Mode=TwoWay}" VerticalAlignment="Center">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate><TextBlock Text="{Binding Label}" VerticalAlignment="Center" /></DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button Classes="dl-get" Content="{Binding QuickLaunchLabel}" Command="{Binding QuickLaunchCommand}" IsVisible="{Binding HasLocalPackages}" />
+        <TextBlock Classes="dl-count" VerticalAlignment="Center" Text="{Binding CountText}" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="3" Classes="dl-listbox">
+      <Grid>
+        <ListBox Classes="dl-list" ItemsSource="{Binding RustMcRows}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="dl-game">
+                <Grid ColumnDefinitions="36,*,Auto">
+                  <Border Classes="dl-game-badge"><Path Data="{DynamicResource Icon.Cube}" /></Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2" Margin="12,0,0,0">
+                    <TextBlock Classes="dl-game-name" Text="{Binding Version}" />
+                    <TextBlock Classes="dl-game-sub" Text="{Binding SubtitleText}" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Classes="dl-get" Margin="12,0,0,0" IsEnabled="{Binding ActionEnabled}"
+                          Command="{Binding $parent[UserControl].DataContext.DownloadRowCommand}" CommandParameter="{Binding}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <TextBlock Text="{Binding ActionText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Classes="dl-empty" IsVisible="{Binding IsEmpty}">
+          <Border Classes="dl-empty-icon"><Path Data="{DynamicResource Icon.Search}" /></Border>
+          <TextBlock Classes="dl-empty-title" Text="{Binding NoSearchResultsText}" />
+          <TextBlock Classes="dl-empty-desc" Text="{Binding NoSearchResultsHint}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

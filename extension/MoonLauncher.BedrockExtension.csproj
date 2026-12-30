@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>MoonLauncher.BedrockExtension</AssemblyName>
+    <RootNamespace>MoonLauncher.BedrockExtension</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CS4014;CS0168;CS0219;CS0414;CS1998;CS8019;CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/**/*.cs" />
+    <EmbeddedResource Include="Assets/BedrockCatalog.json" LogicalName="MoonLauncher.BedrockExtension.Game.Bedrock.BedrockCatalog.json" WithCulture="false" />
+    <EmbeddedResource Include="Localization/Strings.zh-CN.json" LogicalName="MoonLauncher.BedrockExtension.Localization.Strings.zh-CN.json" WithCulture="false" />
+    <EmbeddedResource Include="Localization/Strings.en-US.json" LogicalName="MoonLauncher.BedrockExtension.Localization.Strings.en-US.json" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>MoonLauncher.BedrockExtension.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <ProjectReference Include="D:/AIcode/MoonLauncher/src/MoonLauncher.Abstractions/MoonLauncher.Abstractions.csproj" />
+    <ProjectReference Include="D:/AIcode/MoonLauncher/src/MoonLauncher.Core/MoonLauncher.Core.csproj" />
+    <ProjectReference Include="D:/AIcode/MoonLauncher/src/MoonLauncher.ViewModels/MoonLauncher.ViewModels.csproj" />
+  </ItemGroup>
+</Project>

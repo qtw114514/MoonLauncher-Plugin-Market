@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MoonLauncher.BedrockExtension"
+             x:Class="MoonLauncher.BedrockExtension.Views.HomeBedrockListView">
+  <UserControl.Resources>
+    <local:BoolNotConverter x:Key="BoolNotConverter" />
+  </UserControl.Resources>
+  <Panel>
+    <ListBox Classes="versions" ItemContainerTheme="{StaticResource VersionItemTheme}" VerticalAlignment="Top" MaxHeight="456"
+             ItemsSource="{Binding HomeBedrockPackages}" SelectedItem="{Binding SelectedHomeBedrockPackage, Mode=TwoWay}">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <Grid ColumnDefinitions="Auto,*">
+            <Border Classes="ver-icon" ClipToBounds="True">
+              <Image Source="avares://MoonLauncher.Avalonia/Assets/Versions/grass.png" Width="24" Height="24" Stretch="Uniform" />
+            </Border>
+            <StackPanel Grid.Column="1" Margin="9,0,6,0" VerticalAlignment="Center" Spacing="1">
+              <TextBlock Classes="ver-name" Text="{Binding Version}" />
+              <TextBlock Classes="ver-sub" Text="{Binding Architecture}" />
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock Classes="verbox-empty" Text="{Binding HomeBedrockEmptyText}"
+               IsVisible="{Binding HasHomeBedrockPackages, Converter={StaticResource BoolNotConverter}}" />
+  </Panel>
+</UserControl>

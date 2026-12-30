@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MoonLauncher.BedrockExtension.Views.BedrockHeaderSearchView">
+  <Border Classes="dl-search" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+    <Grid ColumnDefinitions="Auto,*">
+      <Path Classes="dl-search-icon" Data="{DynamicResource Icon.Search}" />
+      <TextBox Grid.Column="1" Text="{Binding HeaderSearchText, Mode=TwoWay}"
+               Watermark="{Binding HeaderSearchWatermark}" />
+    </Grid>
+  </Border>
+</UserControl>

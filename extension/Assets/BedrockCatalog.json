@@ -1,0 +1,292 @@
+{
+  "entries": [
+    {
+      "version": "1.21.114.1",
+      "channel": "release",
+      "updateId": "3738c248-0603-4560-abf4-fdd66e7cd852",
+      "revision": 1
+    },
+    {
+      "version": "1.21.111.1",
+      "channel": "release",
+      "updateId": "85aed8c1-14a5-4f3f-8a66-66e86c29e588",
+      "revision": 1
+    },
+    {
+      "version": "1.21.94.1",
+      "channel": "release",
+      "updateId": "fcc1d727-bc59-40d1-b4e8-1591817179ff",
+      "revision": 1
+    },
+    {
+      "version": "1.21.92.1",
+      "channel": "release",
+      "updateId": "dc64b3e1-d003-4bf8-b4d7-6599be79ba72",
+      "revision": 1
+    },
+    {
+      "version": "1.21.80.3",
+      "channel": "release",
+      "updateId": "afc8f48e-9e81-4fb2-8c46-b17ab1f17762",
+      "revision": 1
+    },
+    {
+      "version": "1.21.61.1",
+      "channel": "release",
+      "updateId": "70effb62-003b-4eb7-9451-49cbfc1a7b65",
+      "revision": 1
+    },
+    {
+      "version": "1.21.50.7",
+      "channel": "release",
+      "updateId": "bf5c09f1-e88a-4b4c-b0bf-2faf43db7659",
+      "revision": 1
+    },
+    {
+      "version": "1.21.44.1",
+      "channel": "release",
+      "updateId": "7bc58f5c-adbc-4ff1-8e1a-6707c5b39d09",
+      "revision": 1
+    },
+    {
+      "version": "1.21.30.3",
+      "channel": "release",
+      "updateId": "bf5746e4-6844-4124-8bc9-2fb979863c0e",
+      "revision": 1
+    },
+    {
+      "version": "1.21.23.1",
+      "channel": "release",
+      "updateId": "d0c8c626-8539-4ce0-a6fc-bae9db69727d",
+      "revision": 1
+    },
+    {
+      "version": "1.21.2.2",
+      "channel": "release",
+      "updateId": "9a8e324e-7240-403a-a404-b7420421138c",
+      "revision": 1
+    },
+    {
+      "version": "1.21.1.3",
+      "channel": "release",
+      "updateId": "4ea8aafa-50c8-474e-9641-90c102f6641c",
+      "revision": 1
+    },
+    {
+      "version": "1.20.81.1",
+      "channel": "release",
+      "updateId": "39b4a4c9-cd0a-49c2-971f-156aa4dbbc01",
+      "revision": 1
+    },
+    {
+      "version": "1.20.72.1",
+      "channel": "release",
+      "updateId": "b7101d23-4658-48b0-a5c5-24202162309b",
+      "revision": 1
+    },
+    {
+      "version": "1.20.62.1",
+      "channel": "release",
+      "updateId": "64892e07-231b-4b4f-8427-d5181eaa54ca",
+      "revision": 1
+    },
+    {
+      "version": "1.20.51.1",
+      "channel": "release",
+      "updateId": "58c5f0cd-09d7-4e99-a6b6-c3829fd62ac9",
+      "revision": 1
+    },
+    {
+      "version": "1.20.41.2",
+      "channel": "release",
+      "updateId": "01c280b1-675d-486d-b22b-12bc9c732b22",
+      "revision": 1
+    },
+    {
+      "version": "1.20.31.1",
+      "channel": "release",
+      "updateId": "cc2071ae-99fd-4112-b1e2-ff8ce34b9f6d",
+      "revision": 1
+    },
+    {
+      "version": "1.20.15.1",
+      "channel": "release",
+      "updateId": "cf81ad8f-d5fb-4ed6-a910-36e9011e170a",
+      "revision": 1
+    },
+    {
+      "version": "1.20.1.2",
+      "channel": "release",
+      "updateId": "38640519-dd50-4e80-8139-4607b7307761",
+      "revision": 1
+    },
+    {
+      "version": "1.19.81.1",
+      "channel": "release",
+      "updateId": "950a8a92-a558-48b7-872b-41dbd663f29a",
+      "revision": 1
+    },
+    {
+      "version": "1.19.63.1",
+      "channel": "release",
+      "updateId": "19477670-0d51-47de-99bd-8140dc6812ed",
+      "revision": 1
+    },
+    {
+      "version": "1.19.51.1",
+      "channel": "release",
+      "updateId": "916e7a8f-5899-4fe8-970c-9ec39f361241",
+      "revision": 1
+    },
+    {
+      "version": "1.19.41.1",
+      "channel": "release",
+      "updateId": "93b0b8d8-1787-44c5-8ca4-825fada0f105",
+      "revision": 1
+    },
+    {
+      "version": "1.19.31.1",
+      "channel": "release",
+      "updateId": "3702b4c4-d244-4e7c-9566-d5fa97df02ef",
+      "revision": 1
+    },
+    {
+      "version": "1.19.21.1",
+      "channel": "release",
+      "updateId": "7a67b807-6e27-468e-8d3d-372364364eb9",
+      "revision": 1
+    },
+    {
+      "version": "1.19.2.2",
+      "channel": "release",
+      "updateId": "61cab36e-3b4b-483c-9633-3915a3bd4f12",
+      "revision": 1
+    },
+    {
+      "version": "1.18.31.4",
+      "channel": "release",
+      "updateId": "05098106-ffcf-4b13-8e59-8608547501c1",
+      "revision": 1
+    },
+    {
+      "version": "1.18.12.1",
+      "channel": "release",
+      "updateId": "ec829b28-dee8-4886-9194-f0641ba2b669",
+      "revision": 1
+    },
+    {
+      "version": "1.18.1.2",
+      "channel": "release",
+      "updateId": "4a33b451-ac0f-44eb-8773-6d2c10a240b8",
+      "revision": 1
+    },
+    {
+      "version": "1.17.41.1",
+      "channel": "release",
+      "updateId": "ad386d9f-fde0-4a00-b1aa-627f90d5eaa4",
+      "revision": 1
+    },
+    {
+      "version": "1.16.40.2",
+      "channel": "release",
+      "updateId": "49968828-1578-4f5a-b182-1455ec2b57d6",
+      "revision": 1
+    },
+    {
+      "version": "1.21.120.20",
+      "channel": "preview",
+      "updateId": "d4d72af7-d729-45f1-8dfb-ed626b2fac3d",
+      "revision": 1
+    },
+    {
+      "version": "1.21.110.20",
+      "channel": "preview",
+      "updateId": "c1312e5d-95e2-42bd-9ea4-abc75aa5c1f6",
+      "revision": 1
+    },
+    {
+      "version": "1.21.90.20",
+      "channel": "preview",
+      "updateId": "c90ac7e3-0098-44fc-9d7c-411893115b54",
+      "revision": 1
+    },
+    {
+      "version": "1.21.80.20",
+      "channel": "preview",
+      "updateId": "11b5f04d-52a1-4640-ac97-9c9cf118940e",
+      "revision": 1
+    },
+    {
+      "version": "1.21.70.20",
+      "channel": "preview",
+      "updateId": "22deedff-5beb-4f8a-848d-33a588173637",
+      "revision": 1
+    },
+    {
+      "version": "1.21.60.21",
+      "channel": "preview",
+      "updateId": "f85a073c-afcf-4425-a2b4-3e8438bdba5b",
+      "revision": 1
+    },
+    {
+      "version": "1.21.50.20",
+      "channel": "preview",
+      "updateId": "c1b51cd7-dd29-4711-93c0-14a440381c9b",
+      "revision": 1
+    },
+    {
+      "version": "1.21.40.20",
+      "channel": "preview",
+      "updateId": "b596745b-2c9c-419d-a811-23bb8a958e1d",
+      "revision": 1
+    },
+    {
+      "version": "1.21.20.24",
+      "channel": "beta",
+      "updateId": "5c93cc57-8cfd-49a6-92f5-e586c7774895",
+      "revision": 1
+    },
+    {
+      "version": "1.20.30.20",
+      "channel": "beta",
+      "updateId": "51d6ffa2-1b5d-4f63-87d8-000f43307bcd",
+      "revision": 1
+    },
+    {
+      "version": "1.19.0.20",
+      "channel": "beta",
+      "updateId": "46c548cd-6b9d-4a11-93e0-3150370151fc",
+      "revision": 1
+    },
+    {
+      "version": "1.18.0.20",
+      "channel": "beta",
+      "updateId": "537f8e54-c38c-4994-baf3-2d2059ff3240",
+      "revision": 1
+    },
+    {
+      "version": "1.16.200.52",
+      "channel": "beta",
+      "updateId": "8bca2ce7-a6cd-449d-8a83-6df41cda3c58",
+      "revision": 1
+    },
+    {
+      "version": "1.16.0.51",
+      "channel": "beta",
+      "updateId": "ccdd414e-8ecb-48c0-a0bc-cc7d9ae050e3",
+      "revision": 1
+    },
+    {
+      "version": "1.15.0.51",
+      "channel": "beta",
+      "updateId": "38283a74-3311-4a49-bc4e-6550ea511e99",
+      "revision": 1
+    },
+    {
+      "version": "1.14.0.1",
+      "channel": "beta",
+      "updateId": "9fbdfd18-dc7d-4ca6-a698-4e01ba137752",
+      "revision": 1
+    }
+  ]
+}

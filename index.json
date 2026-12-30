@@ -68,8 +68,8 @@
       "purpose": "按 Rust MC 客户端构建版本（Minecraft 版本号与构建日期）浏览与下载官方客户端构建（SHA256 与大小双校验、CDN 直链下载），点击启动自动准备对应构建资源并复用主程序已登录的 Java 微软账号一键免登直接进游戏；内置 Horizon 官方社区模组、光影与资源包下载（自动落到客户端读取的目录并按官方格式启用模组）。官方签名宿主内扩展。",
       "fileName": "rustmc.mlp",
       "url": "https://raw.githubusercontent.com/qtw114514/MoonLauncher-Plugin-Market/main/packages/l1/rustmc.mlp",
-      "sha256": "4e2abe1b61ed71813ee61b9f4560a8de54e540694cd09355beec26aceefa638b",
-      "size": 70654,
+      "sha256": "d5f49135134bed663507b5f2a024adb0c66b3c9fb7a9386a3b3069394c31a02a",
+      "size": 73066,
       "slots": [],
       "permissions": [],
       "networkDomains": []

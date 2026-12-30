@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MoonLauncher.BedrockExtension"
+             x:Class="MoonLauncher.BedrockExtension.Views.BedrockCommunityView">
+  <UserControl.Resources>
+    <local:BoolNotConverter x:Key="BoolNotConverter" />
+  </UserControl.Resources>
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Grid.Row="0" Classes="dl-resfilters" Padding="14,10" Margin="0,0,0,10">
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+        <Border Grid.Column="0" Classes="dl-tag dl-tag-source" VerticalAlignment="Center">
+          <TextBlock Text="{Binding SelectedCategory.Label}" />
+        </Border>
+        <TextBlock Grid.Column="1" Text="{Binding StatusText}" FontSize="12" VerticalAlignment="Center" Margin="14,0,12,0" TextTrimming="CharacterEllipsis" />
+        <Button Grid.Column="2" Classes="dl-get" Content="{Binding RefreshLabel}" Command="{Binding RefreshCommand}" Margin="0,0,8,0" VerticalAlignment="Center" />
+        <Button Grid.Column="3" Classes="dl-get" Content="{Binding OpenImportsLabel}" Command="{Binding OpenImportsFolderCommand}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <ProgressBar Grid.Row="1" Minimum="0" Maximum="100" IsIndeterminate="True" Height="2" Margin="0,0,0,6"
+                 IsVisible="{Binding IsSearching}" />
+
+    <Border Grid.Row="2" Classes="dl-listbox">
+      <Panel>
+        <ListBox Classes="dl-list" ItemsSource="{Binding Items}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Button Classes="dl-res"
+                      Command="{Binding $parent[UserControl].DataContext.DownloadCommand}"
+                      CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="44,*,Auto">
+                  <Border Classes="dl-res-icon" ClipToBounds="True">
+                    <Panel>
+                      <Path Data="{DynamicResource Icon.Pack}" Width="22" Height="22" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            IsVisible="{Binding HasIcon, Converter={StaticResource BoolNotConverter}}" />
+                      <Image Source="{Binding IconImage}" IsVisible="{Binding HasIcon}" Stretch="UniformToFill" />
+                    </Panel>
+                  </Border>
+                  <StackPanel Grid.Column="1" Spacing="2" Margin="12,0,0,0">
+                    <Grid ColumnDefinitions="Auto,Auto,Auto">
+                      <TextBlock Classes="dl-res-name" MaxWidth="380" Text="{Binding Name}" VerticalAlignment="Center" ToolTip.Tip="{Binding Name}" />
+                      <TextBlock Grid.Column="1" Classes="dl-res-by" Text="{Binding Author}" Margin="10,0,0,0" MaxWidth="160" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      <Border Grid.Column="2" Classes="dl-tag dl-tag-source" Margin="10,0,0,0" HorizontalAlignment="Left">
+                        <TextBlock Text="CurseForge" />
+                      </Border>
+                    </Grid>
+                    <TextBlock Classes="dl-res-desc" Text="{Binding Summary}" ToolTip.Tip="{Binding Summary}" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                      <TextBlock Classes="dl-tag-text" Text="{Binding DownloadsText}" VerticalAlignment="Center" />
+                      <TextBlock Classes="dl-tag-text" Text="{Binding StatusText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="3" Margin="0,4,0,0"
+                                 IsVisible="{Binding IsDownloading}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Vertical" Spacing="4" Margin="16,0,4,0" VerticalAlignment="Center">
+                    <Border Classes="dl-tag dl-tag-source" HorizontalAlignment="Right">
+                      <TextBlock Text="{Binding DownloadLabel}" />
+                    </Border>
+                  </StackPanel>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Classes="dl-empty" IsVisible="{Binding ShowEmpty}">
+          <Border Classes="dl-empty-icon"><Path Data="{DynamicResource Icon.Search}" /></Border>
+          <TextBlock Classes="dl-empty-title" Text="{Binding NoResultsText}" />
+          <TextBlock Classes="dl-empty-desc" Text="{Binding NoResultsHint}" />
+          <Button Classes="dl-get" Content="{Binding SearchLabel}" Command="{Binding RefreshCommand}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+        </StackPanel>
+      </Panel>
+    </Border>
+  </Grid>
+</UserControl>

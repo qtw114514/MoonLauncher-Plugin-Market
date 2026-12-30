@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MoonLauncher.RustMcExtension"
+             x:Class="MoonLauncher.RustMcExtension.Views.RustMcCommunityView">
+  <UserControl.Resources>
+    <local:BoolNotConverter x:Key="BoolNotConverter" />
+  </UserControl.Resources>
+  <Grid RowDefinitions="Auto,Auto,*">
+    <Border Grid.Row="0" Classes="st-card" Padding="12,10" Margin="0,0,0,8">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{Binding HintText}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}" />
+        <Grid ColumnDefinitions="260,*,Auto,Auto,Auto">
+          <TextBox Grid.Column="0" Text="{Binding SearchText, Mode=TwoWay}" Watermark="{Binding SearchWatermark}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="{Binding StatusText}" FontSize="12" VerticalAlignment="Center" Margin="12,0,12,0" TextTrimming="CharacterEllipsis" />
+          <Button Grid.Column="2" Classes="dl-get" Margin="0,0,8,0" Content="{Binding OpenFolderLabel}" Command="{Binding OpenFolderCommand}" />
+          <Button Grid.Column="3" Classes="dl-get" Margin="0,0,8,0" Content="{Binding RefreshLabel}" Command="{Binding RefreshCommand}" />
+          <TextBlock Grid.Column="4" Classes="dl-count" VerticalAlignment="Center" Text="{Binding CountText}" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <ProgressBar Grid.Row="1" Minimum="0" Maximum="100" IsIndeterminate="True" Height="2" Margin="0,0,0,6" IsVisible="{Binding IsBusy}" />
+
+    <Border Grid.Row="2" Classes="dl-listbox">
+      <Panel>
+        <ListBox Classes="dl-list" ItemsSource="{Binding Items}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Classes="dl-game">
+                <Grid ColumnDefinitions="48,*,Auto">
+                  <Border Classes="dl-game-badge" Width="44" Height="44" ClipToBounds="True">
+                    <Panel>
+                      <Path Data="{DynamicResource Icon.Pack}" Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            IsVisible="{Binding HasIcon, Converter={StaticResource BoolNotConverter}}" />
+                      <Image Source="{Binding IconImage}" IsVisible="{Binding HasIcon}" Stretch="Uniform" />
+                    </Panel>
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center" Spacing="3">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                      <TextBlock Classes="dl-game-name" Text="{Binding Name}" VerticalAlignment="Center" />
+                      <TextBlock Classes="dl-game-sub" Text="{Binding AuthorsText}" VerticalAlignment="Center" MaxWidth="200" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                      <TextBlock Classes="dl-game-sub" Text="{Binding Version}" />
+                      <TextBlock Classes="dl-game-sub" Text="{Binding Game}" />
+                    </StackPanel>
+                    <TextBlock Classes="dl-game-sub" Text="{Binding Summary}" TextWrapping="Wrap" MaxLines="2" />
+                  </StackPanel>
+                  <Button Grid.Column="2" Classes="dl-get" VerticalAlignment="Center" IsEnabled="{Binding IsDownloading, Converter={StaticResource BoolNotConverter}}"
+                          Command="{Binding $parent[UserControl].DataContext.DownloadCommand}" CommandParameter="{Binding}">
+                    <TextBlock Text="{Binding DownloadLabel}" VerticalAlignment="Center" />
+                  </Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Classes="dl-empty" IsVisible="{Binding IsEmpty}">
+          <TextBlock Classes="dl-empty-title" Text="{Binding NoResultsText}" />
+        </StackPanel>
+      </Panel>
+    </Border>
+  </Grid>
+</UserControl>

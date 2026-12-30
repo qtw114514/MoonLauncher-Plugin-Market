@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "ml-official-bedrock",
+  "author": "MoonLauncher",
+  "version": "1.0.0",
+  "kind": "l1",
+  "entry": "MoonLauncher.BedrockExtension.dll",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": 1,
+  "permissions": [],
+  "widgets": [
+    {
+      "id": "bedrock-unlock-state",
+      "slot": "home.right",
+      "title": "Bedrock / 基岩版扩展",
+      "description": "Bedrock feature pack / 基岩功能扩展",
+      "type": "widget"
+    }
+  ]
+}

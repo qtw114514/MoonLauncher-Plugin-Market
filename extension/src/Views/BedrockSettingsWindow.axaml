@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MoonLauncher.BedrockExtension.Views.BedrockSettingsWindow"
+        Width="680" Height="600" Background="{DynamicResource Brush.Canvas}" Title="{Binding Title}">
+  <ScrollViewer>
+    <StackPanel Margin="24,18,24,24" Spacing="12">
+      <Border Classes="st-card" Padding="18,14">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Brush.TextPrimary}" />
+          <TextBlock Text="{Binding BedrockPackageTitle}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+          <TextBlock Text="{Binding BedrockPackageKindText}" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="st-card" Padding="18,14">
+        <StackPanel Spacing="10">
+          <TextBlock Text="{Binding BedrockDirectoryGroupTitleText}" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+          <TextBlock Text="{Binding BedrockDirectoryPathText}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Brush.TextSecondary}" />
+          <Button Classes="dl-get" HorizontalAlignment="Left" Content="{Binding OpenFolderLabel}" Command="{Binding OpenBedrockFolderCommand}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="st-card" Padding="18,14" IsVisible="{Binding ShowBedrockLoaderSwitch}">
+        <StackPanel Spacing="10">
+          <TextBlock Text="{Binding BedrockLoaderGroupTitleText}" FontWeight="SemiBold" Foreground="{DynamicResource Brush.TextPrimary}" />
+          <TextBlock Text="{Binding BedrockLoaderStatusText}" FontSize="13" Foreground="{DynamicResource Brush.TextSecondary}" />
+          <WrapPanel>
+            <Button Classes="dl-get" Margin="0,0,8,0" Content="{Binding BedrockVanillaLabel}" Command="{Binding SwitchBedrockLoaderCommand}" CommandParameter="vanilla" />
+            <Button Classes="dl-get" Margin="0,0,8,0" Content="BLoader" Command="{Binding SwitchBedrockLoaderCommand}" CommandParameter="bloader" />
+            <Button Classes="dl-get" Content="LeviLamina" Command="{Binding SwitchBedrockLoaderCommand}" CommandParameter="levilamina" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="st-card" Padding="16,12">
+        <TextBlock Text="{Binding BedrockAccountHintText}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextSecondary}" />
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</Window>
